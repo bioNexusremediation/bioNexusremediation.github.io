@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Glass Pricing Estimator</title>
+    <!-- Importing Tailwind CSS for modern, instant styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-md w-full bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+        <h2 class="text-2xl font-extrabold text-gray-800 mb-2">Instant Quote Estimator</h2>
+        <p class="text-gray-600 mb-6 text-sm">Select your service below to get an instant baseline estimate for your auto glass needs in Atlanta.</p>
+        
+        <!-- Service Selection -->
+        <div class="mb-5">
+            <label class="block text-sm font-semibold text-gray-700 mb-1" for="serviceType">Select Service</label>
+            <select id="serviceType" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option value="windshield">Windshield Replacement</option>
+                <option value="door_glass">Door/Window Glass</option>
+                <option value="back_glass">Rear Windshield</option>
+                <option value="rock_chip">Rock Chip Repair (up to 3)</option>
+            </select>
+        </div>
+        
+        <!-- Mobile Service Toggle -->
+        <div class="mb-6 flex items-center bg-blue-50 p-3 rounded-lg border border-blue-100">
+            <input type="checkbox" id="mobileService" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer">
+            <label for="mobileService" class="ml-3 block text-sm font-medium text-blue-900 cursor-pointer">
+                Include Mobile Dispatch? <br>
+                <span class="text-xs font-normal text-blue-700">(We drive to your location - $50 Fee)</span>
+            </label>
+        </div>
+
+        <!-- Calculate Button -->
+        <button onclick="calculateEstimate()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">
+            Calculate My Estimate
+        </button>
+
+        <!-- Results Box (Hidden by default) -->
+        <div id="resultBox" class="mt-6 hidden p-5 bg-green-50 border border-green-200 rounded-lg text-center transition-all">
+            <p class="text-sm font-semibold text-green-800 uppercase tracking-wide">Estimated Total</p>
+            <h3 class="text-4xl font-extrabold text-green-700 mt-1 mb-2"><span id="estimateTotal">$0</span></h3>
+            <p class="text-xs text-green-700">This is a baseline starting price. Luxury or ADAS-equipped vehicles may require recalibration. Call to finalize!</p>
+            
+            <a href="tel:555-555-5555" class="mt-4 inline-block w-full bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-700 transition">
+                Call to Book Now
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Pricing Data (Edit these numbers to match your actual rates)
+        const pricing = {
+            windshield: 200,
+            door_glass: 150,
+            back_glass: 180,
+            rock_chip: 50
+        };
+
+        function calculateEstimate() {
+            // Get inputs
+            const service = document.getElementById('serviceType').value;
+            const isMobile = document.getElementById('mobileService').checked;
+            
+            // Calculate base price
+            let total = pricing[service];
+            
+            // Add mobile fee if checked
+            if (isMobile) {
+                total += 50;
+            }
+            
+            // Update the UI
+            document.getElementById('estimateTotal').innerText = '$' + total;
+            
+            // Show the result box
+            const resultBox = document.getElementById('resultBox');
+            resultBox.classList.remove('hidden');
+            resultBox.classList.add('block');
+        }
+    </script>
+</body>
+</html>
